@@ -1,8 +1,6 @@
-/**
- * @param {import("knex").Knex} knex
- * @returns {Promise<void>}
- */
-export async function seed(knex) {
+import { Knex } from "knex";
+
+export async function seed(knex: Knex) {
   // Deletes ALL existing entries
   await knex("table_name").del();
   await knex("table_name").insert([
