@@ -1,5 +1,5 @@
 import { Test } from "@nestjs/testing";
-import { AppModule } from "#app.module.js";
+import { AppModule } from "#app/app.module.js";
 import env from "#config/env/env.js";
 
 export default async () => {
