@@ -1,51 +1,69 @@
 {
-    "name": "wb-service",
-    "version": "1.0.0",
-    "description": "Simple service for periodic fetching WB tariffs and updating Google tables with this data",
-    "scripts": {
-        "dev": "nodemon --watch src --ext ts --exec tsx src/app.ts",
-        "watch:build": "tsc --build --force --verbose --watch",
-        "knex:dev": "tsx src/utils/knex.ts",
-
-        "build": "tsc --allowJs",
-        "start": "node dist/app.js",
-        "knex": "node dist/utils/knex.js",
-        
-        "tsc:check": "tsc --allowJs --noEmit",
-        "prettier": "prettier --config .prettierrc.json src/**/*.js --check",
-        "prettier-format": "prettier --config .prettierrc.json src/**/*.js --write",
-        "eslint": "eslint",
-        "eslint-fix": "eslint --fix"
-    },
-    "imports": {
-        "#*": [
-            "./dist/*",
-            "./src/*"
-        ]
-    },
-    "_moduleAliases": {
-        "#": "src"
-    },
-    "author": "Vertifelis",
-    "license": "ISC",
-    "dependencies": {
-        "commander": "^14.0.3",
-        "dotenv": "^17.3.1",
-        "knex": "^3.1.0",
-        "pg": "^8.19.0",
-        "zod": "^4.3.6"
-    },
-    "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@types/jest": "^30.0.0",
-        "@types/node": "^25.3.3",
-        "eslint": "^10.0.2",
-        "eslint-config-prettier": "^10.1.8",
-        "eslint-plugin-prettier": "^5.5.5",
-        "globals": "^17.4.0",
-        "jest": "^30.2.0",
-        "prettier": "^3.8.1",
-        "typescript": "^5.9.3",
-        "typescript-eslint": "^8.56.1"
-    }
+  "name": "wb-service",
+  "version": "1.0.0",
+  "description": "Simple service for periodic fetching WB tariffs and updating Google tables with this data",
+  "author": "Vertifelis",
+  "private": true,
+  "license": "ISC",
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "eslint \"./{src,tests}/**/*.{js,ts}\"",
+    "lint:fix": "eslint \"./{src,tests}/**/*.{js,ts}\" --fix",
+    "format": "prettier \"./{src,tests}/**/*.{js,ts}\" --check",
+    "format:fix": "prettier \"./{src,tests}/**/*.{js,ts}\" --write",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "knex": "node dist/utils/knex.js",
+    "knex:dev": "tsx src/utils/knex.ts"
+  },
+  "imports": {
+    "#*": [
+      "./dist/*",
+      "./src/*"
+    ]
+  },
+  "_moduleAliases": {
+    "#": "src"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.14",
+    "@nestjs/core": "^11.1.14",
+    "@nestjs/platform-express": "^11.1.14",
+    "commander": "^14.0.3",
+    "dotenv": "^17.3.1",
+    "knex": "^3.1.0",
+    "pg": "^8.19.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nestjs/cli": "^11.0.16",
+    "@nestjs/schematics": "^11.0.9",
+    "@nestjs/testing": "^11.1.14",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.3.3",
+    "@types/supertest": "^7.2.0",
+    "eslint": "^10.0.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "globals": "^17.4.0",
+    "jest": "^30.2.0",
+    "prettier": "^3.8.1",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  }
 }
