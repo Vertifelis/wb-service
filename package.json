@@ -1,7 +1,7 @@
 {
-    "name": "btlz-test",
+    "name": "wb-service",
     "version": "1.0.0",
-    "description": "your description",
+    "description": "Simple service for periodic fetching WB tariffs and updating Google tables with this data",
     "main": "app.js",
     "type": "module",
     "scripts": {
@@ -28,7 +28,7 @@
     "_moduleAliases": {
         "#": "src"
     },
-    "author": "lucard17",
+    "author": "Vertifelis",
     "license": "ISC",
     "dependencies": {
         "commander": "^13.1.0",
