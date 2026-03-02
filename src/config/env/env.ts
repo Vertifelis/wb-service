@@ -1,34 +1,30 @@
 import dotenv from "dotenv";
 import { z } from "zod";
-dotenv.config();
+
+dotenv.config({
+  path: process.env.NODE_ENV === "test" ? ".env.test" : ".env",
+});
 
 const envSchema = z.object({
-  NODE_ENV: z.union([z.undefined(), z.enum(["development", "production"])]),
-  POSTGRES_HOST: z.union([z.undefined(), z.string()]),
-  POSTGRES_PORT: z
-    .string()
-    .regex(/^[0-9]+$/)
-    .transform((value) => parseInt(value)),
-  POSTGRES_DB: z.string(),
-  POSTGRES_USER: z.string(),
+  NODE_ENV: z.enum(["development", "production", "test"]),
+  APP_PORT: z.string().regex(/^\d+$/).transform(Number),
+
+  POSTGRES_HOST: z.string(),
+  POSTGRES_PORT: z.string().regex(/^\d+$/).transform(Number),
+  POSTGRES_DATABASE: z.string(),
+  POSTGRES_USERNAME: z.string(),
   POSTGRES_PASSWORD: z.string(),
-  APP_PORT: z.union([
-    z.undefined(),
-    z
-      .string()
-      .regex(/^[0-9]+$/)
-      .transform((value) => parseInt(value)),
-  ]),
 });
 
 const env = envSchema.parse({
-  POSTGRES_HOST: process.env.POSTGRES_HOST,
-  POSTGRES_PORT: process.env.POSTGRES_PORT,
-  POSTGRES_DB: process.env.POSTGRES_DB,
-  POSTGRES_USER: process.env.POSTGRES_USER,
-  POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
   NODE_ENV: process.env.NODE_ENV,
   APP_PORT: process.env.APP_PORT,
+
+  POSTGRES_HOST: process.env.POSTGRES_HOST,
+  POSTGRES_PORT: process.env.POSTGRES_PORT,
+  POSTGRES_DATABASE: process.env.POSTGRES_DATABASE,
+  POSTGRES_USERNAME: process.env.POSTGRES_USERNAME,
+  POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
 });
 
 export default env;

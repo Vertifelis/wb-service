@@ -10,7 +10,7 @@ export default async () => {
   const app = moduleFixture.createNestApplication();
 
   await app.init();
-  await app.listen(env.APP_PORT as number);
+  await app.listen(env.APP_PORT);
 
   global.app = app;
 };

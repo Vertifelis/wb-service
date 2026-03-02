@@ -1,28 +1,18 @@
 import env from "#config/env/env.js";
 import { Knex } from "knex";
-import { z } from "zod";
 
-const connectionSchema = z.object({
-  host: z.string(),
-  port: z.number(),
-  database: z.string(),
-  user: z.string(),
-  password: z.string(),
-});
+const connection = {
+  host: env.POSTGRES_HOST,
+  port: env.POSTGRES_PORT,
+  database: env.POSTGRES_DATABASE,
+  user: env.POSTGRES_USERNAME,
+  password: env.POSTGRES_PASSWORD,
+};
 
-const NODE_ENV = env.NODE_ENV ?? "development";
-
-const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
+const knegConfigs: Record<typeof env.NODE_ENV, Knex.Config> = {
   development: {
     client: "pg",
-    connection: () =>
-      connectionSchema.parse({
-        host: env.POSTGRES_HOST ?? "localhost",
-        port: env.POSTGRES_PORT ?? 5432,
-        database: env.POSTGRES_DB ?? "postgres",
-        user: env.POSTGRES_USER ?? "postgres",
-        password: env.POSTGRES_PASSWORD ?? "postgres",
-      }),
+    connection: () => connection,
     pool: {
       min: 2,
       max: 10,
@@ -41,14 +31,26 @@ const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
   },
   production: {
     client: "pg",
-    connection: () =>
-      connectionSchema.parse({
-        host: env.POSTGRES_HOST,
-        port: env.POSTGRES_PORT,
-        database: env.POSTGRES_DB,
-        user: env.POSTGRES_USER,
-        password: env.POSTGRES_PASSWORD,
-      }),
+    connection: () => connection,
+    pool: {
+      min: 2,
+      max: 10,
+    },
+    migrations: {
+      stub: "dist/config/knex/migration.stub.js",
+      directory: "./dist/postgres/migrations",
+      tableName: "migrations",
+      extension: "js",
+    },
+    seeds: {
+      stub: "src/config/knex/seed.stub.js",
+      directory: "./dist/postgres/seeds",
+      extension: "js",
+    },
+  },
+  test: {
+    client: "pg",
+    connection: () => connection,
     pool: {
       min: 2,
       max: 10,
@@ -67,4 +69,4 @@ const knegConfigs: Record<typeof NODE_ENV, Knex.Config> = {
   },
 };
 
-export default knegConfigs[NODE_ENV];
+export default knegConfigs[env.NODE_ENV];
