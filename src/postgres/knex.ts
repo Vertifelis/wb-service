@@ -46,7 +46,7 @@ function logSeedMake(name: string) {
 
 export const migrate = {
   latest: async () => {
-    logMigrationResults("latest", await knex.migrate.latest());
+    logMigrationResults("latest", await knex.migrate.latest({ loadExtensions: [".js"] }));
   },
   rollback: async () => {
     logMigrationResults("rollback", await knex.migrate.rollback());
@@ -71,7 +71,7 @@ export const migrate = {
 
 export const seed = {
   run: async () => {
-    logSeedRun(await knex.seed.run());
+    logSeedRun(await knex.seed.run({ loadExtensions: [".js"] }));
   },
   make: async (name: string) => {
     if (!name) {
