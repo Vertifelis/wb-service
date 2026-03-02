@@ -1,4 +1,6 @@
+import { INestApplication } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import helmet from "helmet";
 
 import env from "../config/env/env";
@@ -13,7 +15,19 @@ async function bootstrap() {
 
   app.use(helmet());
 
+  createSwagger(app);
+
   await app.listen(env.APP_PORT);
+}
+
+function createSwagger(app: INestApplication) {
+  const options = new DocumentBuilder()
+    .setTitle("WB Service")
+    .setDescription("https://github.com/Vertifelis/wb-service")
+    .build();
+
+  const documentFactory = () => SwaggerModule.createDocument(app, options);
+  SwaggerModule.setup("api-docs", app, documentFactory);
 }
 
 export default { start: bootstrap };
