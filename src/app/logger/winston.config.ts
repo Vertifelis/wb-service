@@ -7,6 +7,7 @@ const transports = [
       winston.format.timestamp(),
       winston.format.colorize(),
       winston.format.printf(({ timestamp, level, message, context, trace }) => {
+        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions, @typescript-eslint/no-base-to-string
         return `${timestamp} [${context}] ${level}: ${message}${trace ? `\n${trace}` : ""}`;
       }),
     ),
