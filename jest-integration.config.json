@@ -1,0 +1,21 @@
+{
+  "moduleNameMapper": {
+    "^src/(.*)": "<rootDir>/src/$1",
+    "^tests/(.*)": "<rootDir>/tests/$1"
+  },
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".integration-spec.ts$",
+  "globalSetup": "<rootDir>/tests/utils/setup-app.ts",
+  "globalTeardown": "<rootDir>/tests/utils/teardown-app.ts",
+  "transform": {
+    "^.+\\.(t|j)s$": [
+      "ts-jest",
+      {
+        "useESM": true,
+        "tsconfig": "<rootDir>/tsconfig.integration.json"
+      }
+    ]
+  }
+}
