@@ -3,7 +3,7 @@
  * @returns {Promise<void>}
  */
 export async function up(knex) {
-    return knex.schema;
+  return knex.schema;
 }
 
 /**
@@ -11,5 +11,5 @@ export async function up(knex) {
  * @returns {Promise<void>}
  */
 export async function down(knex) {
-    return knex.schema;
+  return knex.schema;
 }
