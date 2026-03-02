@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDecoratorMetadata": true,
+    "noEmit": true,
+    "sourceMap": false,
+    "rootDir": ".",
+    "baseUrl": "./src",
+    "incremental": false,
+    "paths": {
+      "#*": ["./src/*", "./dist/*"]
+    }
+  }
+}
