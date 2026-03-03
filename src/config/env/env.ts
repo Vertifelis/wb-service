@@ -3,6 +3,7 @@ import { z } from "zod";
 
 dotenv.config({
   path: process.env.NODE_ENV === "test" ? ".env.test" : ".env",
+  quiet: true,
 });
 
 const envSchema = z.object({
