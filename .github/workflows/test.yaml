@@ -13,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     container: node:20-alpine
     env:
+      APP_PORT: 3000
       POSTGRES_PORT: 5432
-      POSTGRES_DATABASE: postgres
-      POSTGRES_USERNAME: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      WB_API_URL: https://common-api.wildberries.ru
+      WB_API_KEY: none
+      QUERY_SCHEDULE: "0 * * * *"
+      GOOGLE_APPLICATION_CREDENTIALS: /dev/null
+      GOOGLE_APPLICATION_SHEET_IDS: spreadsheet_id1,spreadsheet_id2
     steps:
       - name: Checkout
         uses: actions/checkout@v5
