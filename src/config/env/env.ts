@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { z } from "zod";
+import fs from "fs";
 
 dotenv.config({
   path: process.env.NODE_ENV === "test" ? ".env.test" : ".env",
@@ -22,9 +23,12 @@ const envSchema = z.object({
 
   GOOGLE_APPLICATION_CREDENTIALS: z
     .string()
-    .regex(/^(\/([a-zA-Z0-9_-]+))+\/?$/)
-    .refine((path) => !path.includes(".."))
-    .refine((path) => !path.includes("//")),
+    .regex(/^(\.?\/)?([.a-zA-Z0-9_-]+\/)*([.a-zA-Z0-9_-]+)$/, {
+      error: "Specify relative path to the file with API key",
+    })
+    .refine((path) => fs.statSync(path).isFile(), {
+      error: "Can't find credentials file!",
+    }),
   GOOGLE_APPLICATION_SHEET_IDS: z
     .string()
     .transform((value) => value.split(",").map(String))
