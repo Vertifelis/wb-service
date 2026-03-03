@@ -19,6 +19,22 @@ const envSchema = z.object({
   WB_API_URL: z.url(),
   WB_API_KEY: z.jwt(),
   QUERY_SCHEDULE: z.string(),
+
+  GOOGLE_APPLICATION_CREDENTIALS: z
+    .string()
+    .regex(/^(\/([a-zA-Z0-9_-]+))+\/?$/)
+    .refine((path) => !path.includes(".."))
+    .refine((path) => !path.includes("//")),
+  GOOGLE_APPLICATION_SHEET_IDS: z
+    .string()
+    .transform((value) => value.split(",").map(String))
+    .pipe(
+      z
+        .string()
+        .trim()
+        .regex(/^([a-zA-Z0-9_-]+)$/)
+        .array(),
+    ),
 });
 
 const env = envSchema.parse({
@@ -34,6 +50,9 @@ const env = envSchema.parse({
   WB_API_URL: process.env.WB_API_URL,
   WB_API_KEY: process.env.WB_API_KEY,
   QUERY_SCHEDULE: process.env.QUERY_SCHEDULE,
+
+  GOOGLE_APPLICATION_CREDENTIALS: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  GOOGLE_APPLICATION_SHEET_IDS: process.env.GOOGLE_APPLICATION_SHEET_IDS,
 });
 
 export default env;
