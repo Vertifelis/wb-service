@@ -4,7 +4,7 @@
     "declaration": true,
     "emitDecoratorMetadata": true,
     "noEmit": true,
-    "sourceMap": false,
+    "sourceMap": true,
     "rootDir": ".",
     "baseUrl": "./src",
     "incremental": false,
