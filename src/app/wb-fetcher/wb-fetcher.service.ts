@@ -2,14 +2,18 @@ import { Injectable } from "@nestjs/common";
 import { Cron, SchedulerRegistry } from "@nestjs/schedule";
 import { CronTime } from "cron";
 
-import { WbApiTariffsBoxResponse, WbApiWarehouseBoxRates } from "./dto/wb-api-response.dto";
-import { WarehousesBoxRatesEntity } from "#postgres/entities/warehouses-box-rates.entity";
 import env from "#config/env/env";
 import knex from "#postgres/knex";
+import { WbApiTariffsBoxResponse, WbApiWarehouseBoxRates } from "./dto/wb-api-response.dto";
+import { WarehousesBoxRatesEntity } from "#postgres/entities/warehouses-box-rates.entity";
+import { ExportGoogleService } from "../export-google/export-google.service";
 
 @Injectable()
 export class WbFetcherService {
-  constructor(private readonly schedulerRegistry: SchedulerRegistry) {}
+  constructor(
+    private readonly exportGoogleService: ExportGoogleService,
+    private readonly schedulerRegistry: SchedulerRegistry,
+  ) {}
 
   @Cron(env.QUERY_SCHEDULE, { name: "wb-query" })
   async query(date?: Date): Promise<void> {
@@ -23,6 +27,8 @@ export class WbFetcherService {
     if (entities.length > 0) {
       await knex("warehouses_box_rates").insert(entities).onConflict(["warehouse_name", "date"]).merge();
     }
+
+    await this.exportGoogleService.export(env.GOOGLE_APPLICATION_SHEET_IDS, "stocks_coefs", forDate);
   }
 
   resetQueryTimer(): void {
