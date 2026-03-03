@@ -14,9 +14,12 @@ jobs:
     container: node:20-alpine
     env:
       APP_PORT: 3000
+      POSTGRES_HOST: localhost
       POSTGRES_PORT: 5432
       POSTGRES_DB: postgres
+      POSTGRES_DATABASE: postgres
       POSTGRES_USER: postgres
+      POSTGRES_USERNAME: postgres
       POSTGRES_PASSWORD: postgres
       WB_API_URL: https://common-api.wildberries.ru
       WB_API_KEY: none
