@@ -12,18 +12,14 @@ services:
     image: postgres:16.1-alpine
     environment:
       - PGPORT=${POSTGRES_PORT}
-      - POSTGRES_DATABASE=${POSTGRES_DATABASE}
-      - POSTGRES_USERNAME=${POSTGRES_USERNAME}
+      - POSTGRES_DB=${POSTGRES_DATABASE}
+      - POSTGRES_USER=${POSTGRES_USERNAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
       - postgres-vol:/var/lib/postgresql/data
     networks:
       - postgres-net
-    expose:
-      - ${POSTGRES_PORT}
-    ports:
-      - ${POSTGRES_PORT}:${POSTGRES_PORT}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USERNAME} -d ${POSTGRES_DATABASE}"]
       interval: 10s
@@ -60,6 +56,5 @@ services:
       options:
         max-size: 10m
         max-file: 5
-
     command: ["npm", "run", "start:prod"]
     restart: unless-stopped
