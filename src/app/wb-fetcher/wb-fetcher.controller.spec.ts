@@ -1,6 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { SchedulerRegistry } from "@nestjs/schedule";
 
+import { ExportGoogleService } from "../export-google/export-google.service";
 import { TriggerQueryRequestDto } from "./dto/wb-fetcher.dto";
 import { WbFetcherController } from "./wb-fetcher.controller";
 import { WbFetcherService } from "./wb-fetcher.service";
@@ -12,8 +13,11 @@ describe("WbFetcherController", () => {
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [WbFetcherController],
-      providers: [WbFetcherService, SchedulerRegistry],
-    }).compile();
+      providers: [WbFetcherService, SchedulerRegistry, ExportGoogleService],
+    })
+      .overrideProvider(ExportGoogleService)
+      .useValue({ export: jest.fn(() => ({})) })
+      .compile();
 
     controller = module.get<WbFetcherController>(WbFetcherController);
     service = module.get<WbFetcherService>(WbFetcherService);

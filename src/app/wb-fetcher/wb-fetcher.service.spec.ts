@@ -4,14 +4,19 @@ import { SchedulerRegistry } from "@nestjs/schedule";
 import { knexMock, queryBuilder } from "tests/utils/knex-mock";
 import { fetchSpy } from "tests/utils/fetch-mock";
 import { WbFetcherService } from "./wb-fetcher.service";
+import { LoggerService } from "../logger/logger.service";
+import { ExportGoogleService } from "../export-google/export-google.service";
 
 describe("WbFetcherService", () => {
   let service: WbFetcherService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [WbFetcherService, SchedulerRegistry],
-    }).compile();
+      providers: [WbFetcherService, SchedulerRegistry, LoggerService, ExportGoogleService],
+    })
+      .overrideProvider(ExportGoogleService)
+      .useValue({ export: jest.fn(() => ({})) })
+      .compile();
 
     service = module.get<WbFetcherService>(WbFetcherService);
   });
