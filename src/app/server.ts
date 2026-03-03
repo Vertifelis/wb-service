@@ -1,4 +1,4 @@
-import { INestApplication } from "@nestjs/common";
+import { INestApplication, ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import helmet from "helmet";
@@ -18,6 +18,11 @@ async function bootstrap() {
   app.use(helmet());
 
   createSwagger(app);
+
+  app.setGlobalPrefix("api", { exclude: ["health"] });
+  app.useGlobalPipes(
+    new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true, errorHttpStatusCode: 422 }),
+  );
 
   await app.listen(env.APP_PORT);
 }
