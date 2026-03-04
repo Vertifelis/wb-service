@@ -1,0 +1,36 @@
+import { WarehousesBoxRatesEntity } from "#postgres/entities/warehouses-box-rates.entity";
+
+export const fakeWarehousesBoxRates: WarehousesBoxRatesEntity[] = [
+  {
+    date: new Date("2024-01-01"),
+    created_at: new Date(),
+    updated_at: new Date(),
+    box_delivery_base: 48,
+    box_delivery_coef_expr: 160,
+    box_delivery_liter: 11.2,
+    box_delivery_marketplace_base: 40,
+    box_delivery_marketplace_coef_expr: 125,
+    box_delivery_marketplace_liter: 11,
+    box_storage_base: 0.14,
+    box_storage_coef_expr: 115,
+    box_storage_liter: 0.07,
+    geo_name: "Центральный федеральный округ",
+    warehouse_name: "Коледино",
+  },
+  {
+    date: new Date("2024-01-01"),
+    created_at: new Date(),
+    updated_at: new Date(),
+    box_delivery_base: 52,
+    box_delivery_coef_expr: 170,
+    box_delivery_liter: 12.5,
+    box_delivery_marketplace_base: 45,
+    box_delivery_marketplace_coef_expr: 130,
+    box_delivery_marketplace_liter: 12,
+    box_storage_base: 0.16,
+    box_storage_coef_expr: 120,
+    box_storage_liter: 0.08,
+    geo_name: "Северо-Западный федеральный округ",
+    warehouse_name: "Санкт-Петербург",
+  },
+];
