@@ -44,7 +44,7 @@ export class ExportGoogleService {
 
     const isCreated = await this.createSheetIfNotExists(spreadsheetId, sheetName);
     if (!isCreated) {
-      await this.cleatSheet(spreadsheetId, sheetName);
+      await this.clearSheet(spreadsheetId, sheetName);
     }
 
     this.logger.log(`Updated data of sheet "${sheetName}" in spreadsheet with ID: ${spreadsheetId}`);
@@ -57,7 +57,7 @@ export class ExportGoogleService {
     });
   }
 
-  private async cleatSheet(spreadsheetId: string, sheetName: string) {
+  private async clearSheet(spreadsheetId: string, sheetName: string) {
     await this.sheets.spreadsheets.values.clear({
       spreadsheetId,
       range: sheetName,
