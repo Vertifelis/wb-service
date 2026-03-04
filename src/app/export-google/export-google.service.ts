@@ -38,7 +38,7 @@ export class ExportGoogleService {
 
     for (const promise of result) {
       if (promise.status === "rejected") {
-        this.logger.warn(String(promise.reason));
+        this.logger.error(String(promise.reason), "");
       }
     }
   }
