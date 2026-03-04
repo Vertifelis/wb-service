@@ -41,7 +41,7 @@ export class WbFetcherService {
     const dateString = date.toISOString().split("T")[0];
     const queryParams = new URLSearchParams({ "date": dateString });
 
-    const response = await fetch(env.WB_API_URL + `/api/v1/tariffs/box?${queryParams}`, {
+    const response = await fetch(`https://common-api.wildberries.ru/api/v1/tariffs/box?${queryParams}`, {
       headers: {
         Authorization: `Bearer ${env.WB_API_KEY}`,
       },

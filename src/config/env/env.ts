@@ -16,7 +16,6 @@ const envSchema = z.object({
   POSTGRES_USERNAME: z.string(),
   POSTGRES_PASSWORD: z.string(),
 
-  WB_API_URL: z.url(),
   WB_API_KEY: z.string(),
   QUERY_SCHEDULE: z.string(),
 
@@ -45,7 +44,6 @@ const env = envSchema.parse({
   POSTGRES_USERNAME: process.env.POSTGRES_USERNAME,
   POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
 
-  WB_API_URL: process.env.WB_API_URL,
   WB_API_KEY: process.env.WB_API_KEY,
   QUERY_SCHEDULE: process.env.QUERY_SCHEDULE,
 

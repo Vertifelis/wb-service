@@ -36,12 +36,6 @@ POSTGRES_PASSWORD=postgres
 APP_PORT=3000 # Убедитесь что порт свободен
 ```
 
-**URL-адрес WB API**
-
-```
-WB_API_URL=https://common-api.wildberries.ru
-```
-
 **Ключ для доступа к WB API**
 
 ```

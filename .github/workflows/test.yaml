@@ -21,7 +21,6 @@ jobs:
       POSTGRES_USER: postgres
       POSTGRES_USERNAME: postgres
       POSTGRES_PASSWORD: postgres
-      WB_API_URL: https://common-api.wildberries.ru
       WB_API_KEY: none
       QUERY_SCHEDULE: "0 * * * *"
       GOOGLE_APPLICATION_CREDENTIALS: /dev/null
