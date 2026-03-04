@@ -74,12 +74,7 @@ export class ExportGoogleService {
       fields: "sheets.properties.title",
     });
 
-    const sheetsInSpreadsheet = response.data.sheets;
-    if (!sheetsInSpreadsheet) {
-      throw new Error(`Failed to fetch sheets' title data for spreadsheet with ID: ${spreadsheetId}`);
-    }
-
-    const sheetExists = sheetsInSpreadsheet.some((sheet) => sheet.properties?.title === sheetName);
+    const sheetExists = response.data.sheets?.some((sheet) => sheet.properties?.title === sheetName);
     if (sheetExists) {
       return false;
     }
