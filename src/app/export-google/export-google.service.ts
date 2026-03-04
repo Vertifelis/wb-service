@@ -26,6 +26,10 @@ export class ExportGoogleService {
       .where({ date })
       .orderByRaw("COALESCE(box_delivery_coef_expr, box_delivery_marketplace_coef_expr, box_storage_coef_expr) ASC");
 
+    if (sortedEntities.length === 0) {
+      throw new Error("Nothing to export");
+    }
+
     const tableRecords = WarehousesBoxRatesEntity.toTableFormat(sortedEntities);
 
     const jobs = spreadsheetIds.map((spreadsheetId) => this.updateSpreadsheet(spreadsheetId, tableRecords, range));
