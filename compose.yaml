@@ -15,17 +15,17 @@ services:
     container_name: postgres
     image: postgres:16.1-alpine
     environment:
-      - PGPORT=${POSTGRES_PORT}
-      - POSTGRES_DB=${POSTGRES_DATABASE}
-      - POSTGRES_USER=${POSTGRES_USERNAME}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - PGDATA=/var/lib/postgresql/data/pgdata
+      PGPORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - postgres-vol:/var/lib/postgresql/data
     networks:
       - postgres-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USERNAME} -d ${POSTGRES_DATABASE}"]
+      test: pg_isready -U ${POSTGRES_USERNAME} -d ${POSTGRES_DATABASE}
       interval: 10s
       timeout: 5s
       retries: 5
