@@ -1,6 +1,6 @@
 FROM node:20-alpine AS deps-prod
 WORKDIR /app
-COPY ./package*.json .
+COPY ./package*.json ./
 RUN npm install --omit=dev
 
 FROM deps-prod AS build
@@ -13,6 +13,6 @@ WORKDIR /app
 
 RUN apk add --no-cache curl
 
-COPY --from=build /app/package*.json .
-COPY --from=deps-prod /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
+COPY --from=deps-prod ./app/node_modules ./node_modules
+COPY --from=build ./app/dist ./dist
+COPY --from=build ./app/package*.json ./
