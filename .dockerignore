@@ -1,6 +1,48 @@
-.dockerignore
-node_modules
+# IDE
 .vscode
-.sql
 .idea
+
+# Dependencies
+node_modules
+
+# Build outputs
 dist
+build
+*.tsbuildinfo
+
+# Testing
+coverage
+
+# Environment files
+.env
+.env.*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Version control
+.git
+.gitignore
+.gitmodules
+.gitattributes
+
+# CI/CD
+.github
+
+# Docker
+compose.yaml
+compose.override.yml
+Dockerfile*
+.dockerignore
+
+# Misc
+README.md
+CHANGELOG.md
+LICENSE
+
+# Temporary files
+.tmp
+.temp
+.cache
