@@ -1,10 +1,10 @@
 FROM node:20-alpine AS deps-prod
 WORKDIR /app
 COPY ./package*.json ./
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 FROM deps-prod AS build
-RUN npm install --include=dev
+RUN npm ci --include=dev
 COPY . .
 RUN npm run build
 
