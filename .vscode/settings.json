@@ -1,14 +1,28 @@
 {
-    "[javascript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnPaste": true,
-        "editor.formatOnSave": true,
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "prettier.requireConfig": true,
+  "json.schemas": [
+    {
+      "fileMatch": ["jest*.config.json"],
+      "url": "https://www.schemastore.org/jest"
     },
-    "[typescript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    {
+      "fileMatch": ["tsconfig*.json"],
+      "url": "https://www.schemastore.org/tsconfig"
     },
-    "[json]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "prettier.requireConfig": true
+    {
+      "fileMatch": [".prettierrc.json"],
+      "url": "https://www.schemastore.org/prettierrc"
+    }
+  ]
 }
